@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b18">
+<title>Goodbye 2026 · Welcome 2027 | School of Nursing</title>
+<style>
+:root{--gold:#f3d28a;--gold2:#ffe9b8;--white:#fffaf0;--muted:#d6d4d0;--night:#070b18;--wine:#b72f51}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:var(--night);color:var(--white);font-family:Georgia,'Times New Roman',serif}
+body{overflow:hidden}
+.scene{position:relative;width:100%;height:100svh;min-height:570px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#192443 0%,#080d1b 48%,#03050c 100%)}
+.bg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,6,16,.50),rgba(4,7,17,.80) 48%,#050711 100%),url('assets/campus.jpg') center 48%/cover no-repeat;opacity:.40;filter:saturate(.7);transform:scale(1.05);animation:slowzoom 28s ease-in-out infinite alternate}
+@keyframes slowzoom{to{transform:scale(1.14) translateY(-1%)}}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#e0ad5b18,transparent 58%);pointer-events:none}
+#fireworks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.top{position:absolute;z-index:3;top:20px;left:0;right:0;text-align:center;padding:0 12px;color:var(--gold);font:600 10px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase}
+.intro{position:absolute;z-index:4;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:26px;transition:opacity .9s,transform .9s}
+.eyebrow{font:600 10px Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.hero-year{font:900 clamp(58px,17vw,116px)/.84 Arial,sans-serif;letter-spacing:-.08em;background:linear-gradient(180deg,#fff3d4,#d8a74e 65%,#9c6728);color:transparent;background-clip:text;-webkit-background-clip:text;text-shadow:0 14px 38px #0008}
+.hero-sub{font:500 11px Arial,sans-serif;letter-spacing:.28em;margin-top:22px;line-height:2;color:#fff}
+.hero-school{font:600 clamp(12px,3vw,16px) Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;line-height:1.8;margin-top:26px}
+.hero-school span{display:block;color:var(--gold);font-size:.76em;letter-spacing:.22em}
+.greeting{max-width:520px;font:italic clamp(14px,3.5vw,18px)/1.7 Georgia,serif;color:#f7e8ca;margin:20px auto 0}
+.primary{margin-top:30px;border:1px solid #e6c47b;background:linear-gradient(120deg,#f3d28a,#bd8b3c);color:#17111a;border-radius:28px;padding:14px 24px;font:700 10px Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 30px #dcae5940}
+.primary:active{transform:scale(.97)}
+.credits{position:absolute;z-index:2;inset:0;display:none;overflow:hidden;text-align:center;mask-image:linear-gradient(to bottom,transparent 0%,black 9%,black 86%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,black 9%,black 86%,transparent 100%)}
+.roll{position:absolute;top:100%;left:0;width:100%;padding:0 18px 20px;animation:roll 190s linear forwards}
+@keyframes roll{from{transform:translateY(0)}to{transform:translateY(calc(-100% - 100vh))}}
+.smallcap{font:600 10px/1.8 Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin:0 auto 14px;max-width:680px}
+.title{font:900 clamp(34px,9vw,66px)/1.02 Arial,sans-serif;letter-spacing:.015em;text-transform:uppercase;margin:0 auto 14px;text-shadow:0 6px 24px #000}
+.title span{color:var(--gold)}
+.rule{height:1px;width:62px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:30px auto}
+.block{max-width:700px;margin:0 auto 34px}
+.role{font:700 10px/1.8 Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin:18px auto 7px}
+.name{font:400 clamp(18px,4.6vw,25px)/1.48 Georgia,serif;color:#fff;text-shadow:0 2px 15px #000}
+.name.sm{font-size:clamp(15px,3.9vw,20px);line-height:1.55}
+.name.boldlast{font:900 clamp(39px,10vw,68px)/1.15 Arial,sans-serif;color:var(--gold2);letter-spacing:.045em;text-shadow:0 0 30px #e8ba6388,0 4px 18px #000;margin-top:12px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:720px;margin:auto}
+.wish{max-width:630px;margin:0 auto 34px;font:italic clamp(16px,4vw,22px)/1.8 Georgia,serif;color:#fff2d6}
+.end{font:900 clamp(44px,12vw,82px)/1 Arial,sans-serif;letter-spacing:.02em;color:var(--gold);text-shadow:0 0 34px #e8ba6380;margin:20px auto}
+.controls{position:absolute;z-index:6;left:0;right:0;bottom:18px;display:none;justify-content:center;align-items:center;gap:9px;padding:0 12px}
+.btn{border:1px solid #f3d28a99;background:#080d1bd9;color:#fff5df;border-radius:25px;padding:11px 16px;font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(8px)}
+.btn.main{background:#e8c477;color:#16111a;border-color:#e8c477}
+.note{position:absolute;z-index:5;bottom:67px;left:0;right:0;text-align:center;color:#fff9;font:9px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;pointer-events:none}
+.hide{opacity:0;transform:scale(1.04);pointer-events:none}
+@media(max-width:520px){.cols{grid-template-columns:1fr;gap:0}.block{margin-bottom:28px}.hero-school{margin-top:20px}.greeting{max-width:340px}}
+@media(prefers-reduced-motion:reduce){.bg{animation:none}.roll{animation-duration:240s}}
+</style>
+</head>
+<body>
+<main class="scene">
+ <div class="bg"></div><div class="glow"></div><canvas id="fireworks"></canvas>
+ <div class="top">School of Nursing · Al Karim University · Katihar</div>
+ <section class="intro" id="intro">
+   <div class="eyebrow">A night to remember · A new chapter to begin</div>
+   <div class="hero-year">2027</div>
+   <div class="hero-sub">GOODBYE 2026 &nbsp; ✦ &nbsp; WELCOME 2027</div>
+   <div class="hero-school">School of Nursing<span>Al Karim University · Katihar</span></div>
+   <p class="greeting">May this New Year bring new hopes, beautiful memories, success in every step, and endless reasons to smile. Here's to learning, growing and shining together. Happy New Year 2027!</p>
+   <button class="primary" id="begin">▶ &nbsp; Begin the celebration</button>
+ </section>
+
+ <section class="credits" id="credits" aria-label="Cinematic New Year credits">
+  <div class="roll" id="roll">
+   <div class="smallcap">Presents · A celebration of our journey</div>
+   <h1 class="title">Goodbye <span>2026</span><br>Welcome <span>2027</span></h1>
+   <p class="wish">“As one chapter closes, another beautiful story begins. Thank you, 2026, for the lessons and memories. Welcome, 2027 — may our dreams take flight!”</p>
+   <div class="rule"></div>
+   <div class="smallcap">With respect and gratitude</div>
+   <div class="block">
+    <div class="role">Principal</div><div class="name">Dr. Khemchand</div>
+    <div class="role">Vice Principal</div><div class="name">Samim Sir</div>
+   </div>
+   <div class="rule"></div>
+   <div class="smallcap">Our respected faculty</div>
+   <div class="cols">
+    <div class="block">
+     <div class="role">Associate Professor</div><div class="name sm">Sangeeta Ma'am</div>
+     <div class="role">Assistant Professor</div><div class="name sm">Wasim Aksam Sir</div>
+     <div class="role">Assistant</div><div class="name sm">Archana Ma'am</div>
+    </div>
+    <div class="block">
+     <div class="role">Clinical Instructors</div>
+     <div class="name sm">Sonu Sir</div><div class="name sm">Soh... Sir</div>
+     <div class="name sm">Naina Ma'am</div><div class="name sm">Priya Ma'am</div>
+     <div class="name sm">Ekta Ma'am</div><div class="name sm">Saketa Ma'am</div>
+    </div>
+   </div>
+   <div class="block">
+    <div class="role">Nursing Tutors</div>
+    <div class="name sm">Brajesh Sir</div><div class="name sm">Sonika Ma'am</div>
+    <div class="name sm">Mahiqua Ma'am</div><div class="name sm">Noorafasana Ma'am</div>
+    <div class="name sm">Sonam Ma'am</div><div class="name sm">Sanshamitra Ma'am</div>
+    <div class="name sm">Yousuf Sir</div><div class="name sm">Sona Ma'am</div>
+    <div class="name sm">Rajnish Sir</div><div class="name sm">Tannu Shree Ma'am</div>
+    <div class="name sm">Nisfa Ma'am</div>
+   </div>
+   <div class="block">
+    <div class="role">External Teachers</div>
+    <div class="name sm">Dr. Nilesh Sir</div><div class="name sm">Dr. Saif Sir</div>
+    <div class="name sm">Dr. Hasfa Ma'am</div><div class="name sm">Raj Kamal Sir</div>
+   </div>
+   <div class="rule"></div>
+   <div class="smallcap">Semester 1 · Subjects</div>
+   <div class="block">
+    <div class="name">Anatomy</div><div class="name">Physiology</div>
+    <div class="name">Psychology</div><div class="name">Sociology</div>
+    <div class="name">Communicative English</div>
+   </div>
+   <div class="block">
+    <div class="role">Learning in action</div><div class="name">Clinical Duty</div>
+   </div>
+   <div class="rule"></div>
+   <div class="smallcap">Featuring · Our wonderful students</div>
+   <div class="block">
+    <div class="name sm">Sakshi</div><div class="name sm">Banti Gupta</div>
+    <div class="name sm">Mehar Parween</div><div class="name sm">Md. Saif</div>
+    <div class="name sm">Md. Munzir Alam</div><div class="name sm">Md. Altamas Raza</div>
+    <div class="name sm">Sonu Kumar Mandal</div><div class="name sm">Karan Kumar</div>
+    <div class="name sm">Koushal Kumar</div><div class="name sm">Md. Tauseef Azam</div>
+    <div class="name sm">Ambalika Tewari</div><div class="name sm">Kusum Priya</div>
+    <div class="name sm">Akanksha Arya</div><div class="name sm">Ashish Kumar</div>
+    <div class="name sm">Diksha Kashyap</div><div class="name sm">Fouziea Parveen</div>
+    <div class="name sm">Lalit Kumar</div><div class="name sm">MD Shafuddin</div>
+    <div class="name sm">Piyush Raj</div><div class="name sm">Riya Parveen</div>
+    <div class="name sm">Sahiba Tabssum</div><div class="name sm">Shubham Raj</div>
+    <div class="name sm">Tohid Alam</div><div class="name sm">Sakshi Kumari</div>
+    <div class="name sm">Aliya</div><div class="name sm">Marfatullahl</div>
+   </div>
+   <div class="rule"></div>
+   <div class="block">
+    <div class="role">With warm wishes</div>
+    <div class="name boldlast">SHIVAM KUMAR</div>
+    <div class="role">School of Nursing · Semester 1</div>
+   </div>
+   <div class="wish">May we keep caring, learning and achieving together. Wishing everyone peace, good health, happiness and success in 2027!</div>
+   <div class="end">THE END</div>
+   <div class="smallcap">Semester 1 · The end of one chapter, the start of another</div>
+   <div style="height:25vh"></div>
+  </div>
+ </section>
+
+ <audio id="song" preload="auto">
+  <source src="assets/happy-ending.mp3" type="audio/mpeg">
+ </audio>
+ <div class="note" id="note">Music starts from 00:05 · Tap begin to play</div>
+ <div class="controls" id="controls">
+  <button class="btn main" id="musicBtn">♫ &nbsp; Play music</button>
+  <button class="btn" id="pauseRoll">Ⅱ &nbsp; Pause credits</button>
+  <button class="btn" id="restart">↻ &nbsp; Restart</button>
+  <button class="btn" id="home">⌂ &nbsp; Intro</button>
+ </div>
+</main>
+<script>
+const intro=document.getElementById('intro'),credits=document.getElementById('credits'),roll=document.getElementById('roll');
+const song=document.getElementById('song'),musicBtn=document.getElementById('musicBtn'),controls=document.getElementById('controls'),note=document.getElementById('note');
+let musicPlaying=false,rollPaused=false;
+song.addEventListener('loadedmetadata',()=>{try{song.currentTime=0}catch(e){}});
+async function toggleMusic(){
+ if(!musicPlaying){
+  try{if(song.currentTime<0.01)song.currentTime=0;await song.play();musicPlaying=true;musicBtn.innerHTML='Ⅱ &nbsp; Pause music';}
+  catch(e){note.textContent='Tap Play music again if your browser blocked playback';}
+ }else{song.pause();musicPlaying=false;musicBtn.innerHTML='♫ &nbsp; Play music';}
+}
+musicBtn.addEventListener('click',toggleMusic);
+document.getElementById('begin').addEventListener('click',async()=>{
+ intro.classList.add('hide');
+ setTimeout(()=>{intro.style.display='none';credits.style.display='block';controls.style.display='flex';startRoll();},750);
+ if(!musicPlaying)await toggleMusic();
+});
+function startRoll(){roll.style.animation='none';void roll.offsetHeight;roll.style.animation='roll 190s linear forwards';roll.style.animationPlayState='running';rollPaused=false;document.getElementById('pauseRoll').innerHTML='Ⅱ &nbsp; Pause credits';}
+document.getElementById('pauseRoll').addEventListener('click',()=>{
+ rollPaused=!rollPaused;roll.style.animationPlayState=rollPaused?'paused':'running';
+ document.getElementById('pauseRoll').innerHTML=rollPaused?'▶ &nbsp; Resume credits':'Ⅱ &nbsp; Pause credits';
+});
+document.getElementById('restart').addEventListener('click',startRoll);
+document.getElementById('home').addEventListener('click',()=>{
+ credits.style.display='none';controls.style.display='none';intro.style.display='flex';
+ requestAnimationFrame(()=>intro.classList.remove('hide'));note.textContent='Music starts from 00:05 · Tap begin to play';
+});
+song.addEventListener('ended',()=>{musicPlaying=false;musicBtn.innerHTML='♫ &nbsp; Play music';});
+
+// Lightweight animated fireworks; no external libraries required.
+const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');
+let W,H,particles=[],rockets=[],lastLaunch=0;
+function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);W=innerWidth;H=innerHeight}
+addEventListener('resize',resize);resize();
+function launch(){rockets.push({x:Math.random()*W,y:H+5,target:Math.random()*H*.48+H*.08,v:Math.random()*2+3,hue:Math.random()*45+30})}
+function burst(x,y,hue){for(let i=0;i<55;i++){let a=Math.PI*2*i/55+Math.random()*.12,s=Math.random()*3.4+1;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*28,max:85,hue,sz:Math.random()*2+1})}}
+function animate(t){ctx.clearRect(0,0,W,H);if(t-lastLaunch>900){launch();lastLaunch=t}
+ rockets.forEach((r,i)=>{r.y-=r.v;ctx.fillStyle=`hsl(${r.hue},100%,75%)`;ctx.fillRect(r.x,r.y,2,7);if(r.y<=r.target){burst(r.x,r.y,r.hue);rockets.splice(i,1)}});
+ particles.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.99;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=`hsl(${p.hue},95%,${65+Math.random()*20}%)`;ctx.beginPath();ctx.arc(p.x,p.y,p.sz,0,Math.PI*2);ctx.fill();if(p.life<=0)particles.splice(i,1)});
+ ctx.globalAlpha=1;requestAnimationFrame(animate)}
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
