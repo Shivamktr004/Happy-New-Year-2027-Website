@@ -142,8 +142,8 @@ body{overflow:hidden}
   </div>
  </section>
 
- <audio id="song" preload="auto">
-  <source src="assets/happy-ending.mp3" type="audio/mpeg">
+ <audio id="song" preload="auto" playsinline>
+  <source src="./assets/happy-ending.mp3" type="audio/mpeg">
  </audio>
  <div class="note" id="note">Music starts from 00:05 · Tap begin to play</div>
  <div class="controls" id="controls">
@@ -157,7 +157,7 @@ body{overflow:hidden}
 const intro=document.getElementById('intro'),credits=document.getElementById('credits'),roll=document.getElementById('roll');
 const song=document.getElementById('song'),musicBtn=document.getElementById('musicBtn'),controls=document.getElementById('controls'),note=document.getElementById('note');
 let musicPlaying=false,rollPaused=false;
-song.addEventListener('loadedmetadata',()=>{try{song.currentTime=0}catch(e){}});
+song.addEventListener('loadedmetadata',()=>{song.currentTime=0;});\nsong.addEventListener('error',()=>{note.textContent='Audio file not found. Keep assets/happy-ending.mp3 beside index.html.';});
 async function toggleMusic(){
  if(!musicPlaying){
   try{if(song.currentTime<0.01)song.currentTime=0;await song.play();musicPlaying=true;musicBtn.innerHTML='Ⅱ &nbsp; Pause music';}
@@ -165,10 +165,21 @@ async function toggleMusic(){
  }else{song.pause();musicPlaying=false;musicBtn.innerHTML='♫ &nbsp; Play music';}
 }
 musicBtn.addEventListener('click',toggleMusic);
-document.getElementById('begin').addEventListener('click',async()=>{
+document.getElementById('begin').addEventListener('click',()=>{
+ // Start audio synchronously within the user's tap; browsers may reject delayed playback.
+ if(!musicPlaying){
+   try{
+     song.pause();
+     song.currentTime=0; // MP3 file itself already begins at original track's 00:05 point.
+     const playRequest=song.play();
+     if(playRequest && typeof playRequest.then==='function'){
+       playRequest.then(()=>{musicPlaying=true;musicBtn.innerHTML='Ⅱ &nbsp; Pause music';note.textContent='Now playing · Happy Ending';})
+       .catch(err=>{musicPlaying=false;musicBtn.innerHTML='♫ &nbsp; Play music';note.textContent='Music blocked or file missing — tap Play music below';});
+     } else {musicPlaying=true;musicBtn.innerHTML='Ⅱ &nbsp; Pause music';}
+   }catch(err){note.textContent='Tap Play music below to start the song';}
+ }
  intro.classList.add('hide');
  setTimeout(()=>{intro.style.display='none';credits.style.display='block';controls.style.display='flex';startRoll();},750);
- if(!musicPlaying)await toggleMusic();
 });
 function startRoll(){roll.style.animation='none';void roll.offsetHeight;roll.style.animation='roll 190s linear forwards';roll.style.animationPlayState='running';rollPaused=false;document.getElementById('pauseRoll').innerHTML='Ⅱ &nbsp; Pause credits';}
 document.getElementById('pauseRoll').addEventListener('click',()=>{
